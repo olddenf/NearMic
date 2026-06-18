@@ -23,6 +23,7 @@ pc/build/
 pc/NearMic/
 pc/*.exe
 pc/*.zip
+pc/*.spec
 
 # Downloads
 downloads/
