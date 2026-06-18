@@ -1,0 +1,35 @@
+# Android build artifacts
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/gradle/wrapper/gradle-wrapper.jar
+
+# Python cache
+pc/__pycache__/
+pc/*.pyc
+*.pyc
+
+# IDE
+.idea/
+*.iml
+
+# Vosk model download
+.vosk/
+
+# PC build outputs
+pc/dist/
+pc/build/
+pc/NearMic/
+pc/*.exe
+pc/*.zip
+
+# Downloads
+downloads/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config
+.env

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NearMic — Brand Identity</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: #07070B;
+  color: #F0F0F8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Container */
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 80px 0 60px;
+  border-bottom: 1px solid #1A1A2E;
+  margin-bottom: 60px;
+}
+
+.hero-logo {
+  width: 160px;
+  height: 160px;
+}
+
+.tagline {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #A855F7, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6A6A8A;
+  letter-spacing: 3px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* Cards */
+.card {
+  background: #0D0D15;
+  border: 1px solid #1A1A2E;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #1A1A2E;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6A6A8A;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-body {
+  padding: 32px 24px;
+}
+
+/* Logo Variations */
+.logo-grid {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.logo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-label {
+  font-size: 10px;
+  color: #6A6A8A;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.logo-svg {
+  width: 100px;
+  height: 100px;
+}
+
+/* Color Swatches */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.swatch {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.swatch-color {
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+}
+
+.swatch-info {
+  padding: 10px;
+  background: #141420;
+}
+
+.swatch-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9898B8;
+  margin-bottom: 2px;
+}
+
+.swatch-hex {
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'SF Mono', monospace;
+  color: #F0F0F8;
+}
+
+/* Construction Grid */
+.const-grid {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.const-step {
+  text-align: center;
+  flex: 1;
+}
+
+.const-svg {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 8px;
+}
+
+.const-label {
+  font-size: 10px;
+  color: #6A6A8A;
+  letter-spacing: 0.5px;
+}
+
+.const-arrow {
+  font-size: 20px;
+  color: #A855F7;
+  opacity: 0.5;
+}
+
+/* Application Mockups */
+.mockup-row {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: center;
+}
+
+.mockup {
+  background: #141420;
+  border-radius: 12px;
+  border: 1px solid #1E1E32;
+  overflow: hidden;
+}
+
+.mockup-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #0D0D15;
+  border-bottom: 1px solid #1E1E32;
+}
+
+.mockup-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1E1E32;
+}
+
+.mockup-body {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mockup-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.mockup-text h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.mockup-text p {
+  font-size: 12px;
+  color: #6A6A8A;
+}
+
+/* Typography */
+.type-row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.type-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.type-text-light { font-weight: 300; }
+.type-text-regular { font-weight: 400; }
+.type-text-medium { font-weight: 500; }
+.type-text-bold { font-weight: 700; }
+.type-text-black { font-weight: 800; }
+
+.type-label {
+  font-size: 10px;
+  color: #6A6A8A;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.type-inter {
+  font-family: 'Inter', sans-serif;
+  color: #F0F0F8;
+}
+
+.type-mono {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  background: #141420;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #06B6D4;
+}
+
+/* System Detail */
+.system-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #141420;
+  border: 1px solid #1E1E32;
+  color: #9898B8;
+}
+
+.chip-primary {
+  background: linear-gradient(135deg, #A855F7, #EC4899);
+  color: #fff;
+  border: none;
+}
+
+.chip-cyan {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.3);
+  color: #06B6D4;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.section-desc {
+  font-size: 14px;
+  color: #6A6A8A;
+  margin-bottom: 32px;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  height: 1px;
+  background: #1A1A2E;
+  margin: 60px 0;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 40px 0;
+  font-size: 12px;
+  color: #3A3A5A;
+}
+
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .mockup-row { flex-direction: column; }
+  .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+  .const-grid { flex-direction: column; }
+  .const-arrow { transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="subtitle">Brand Identity Guidelines</div>
+    <svg class="hero-logo" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#A855F7"/>
+          <stop offset="100%" stop-color="#EC4899"/>
+        </linearGradient>
+        <linearGradient id="hGrad2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#A855F7"/>
+          <stop offset="100%" stop-color="#EC4899"/>
+        </linearGradient>
+        <linearGradient id="hCyan" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#06B6D4"/>
+          <stop offset="100%" stop-color="#0891B2"/>
+        </linearGradient>
+        <filter id="hGlow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <rect width="400" height="400" rx="80" fill="#0D0D15"/>
+      <rect x="130" y="105" width="16" height="185" rx="8" fill="url(#hGrad)" filter="url(#hGlow)"/>
+      <rect x="248" y="105" width="16" height="185" rx="8" fill="url(#hGrad)" filter="url(#hGlow)"/>
+      <path d="M146 105 L264 270" stroke="url(#hGrad2)" stroke-width="28" stroke-linecap="round" filter="url(#hGlow)"/>
+      <rect x="159" y="68" width="34" height="48" rx="17" fill="url(#hGrad)" filter="url(#hGlow)"/>
+      <line x1="167" y1="81" x2="185" y2="81" stroke="#0D0D15" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      <line x1="167" y1="89" x2="185" y2="89" stroke="#0D0D15" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      <line x1="167" y1="97" x2="185" y2="97" stroke="#0D0D15" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      <path d="M130 295 Q176 316 222 295" stroke="url(#hGrad)" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <path d="M105 158 Q88 180 105 202" stroke="url(#hCyan)" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.45"/>
+      <path d="M295 158 Q312 180 295 202" stroke="url(#hCyan)" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.45"/>
+    </svg>
+    <div class="tagline">NearMic</div>
+    <div style="font-size: 16px; color: #6A6A8A; font-weight: 400;">连上即聆听 &middot; Phone speaks. PC types.</div>
+  </div>
+
+  <!-- Logo Variations -->
+  <h2 class="section-title">Logo</h2>
+  <p class="section-desc">The N-monogram fused with a microphone silhouette — precision, voice, signal.</p>
+
+  <div class="grid grid-3" style="margin-bottom: 40px;">
+    <div class="card">
+      <div class="card-header"><span>Primary Mark</span> <span>Dark</span></div>
+      <div class="card-body" style="display:flex;justify-content:center;">
+        <svg width="140" height="140" viewBox="0 0 400 400" fill="none">
+          <rect width="400" height="400" rx="80" fill="#0D0D15"/>
+          <rect x="130" y="105" width="16" height="185" rx="8" fill="url(#hGrad)"/>
+          <path d="M146 105 L264 270" stroke="url(#hGrad2)" stroke-width="28" stroke-linecap="round"/>
+          <rect x="248" y="105" width="16" height="185" rx="8" fill="url(#hGrad)"/>
+          <rect x="159" y="68" width="34" height="48" rx="17" fill="url(#hGrad)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span>Symbol Only</span> <span>Icon</span></div>
+      <div class="card-body" style="display:flex;justify-content:center;">
+        <svg width="120" height="120" viewBox="0 0 400 400" fill="none">
+          <rect x="130" y="105" width="16" height="185" rx="8" fill="url(#hGrad)"/>
+          <path d="M146 105 L264 270" stroke="url(#hGrad2)" stroke-width="28" stroke-linecap="round"/>
+          <rect x="248" y="105" width="16" height="185" rx="8" fill="url(#hGrad)"/>
+          <rect x="159" y="68" width="34" height="48" rx="17" fill="url(#hGrad)"/>
+          <path d="M130 295 Q176 316 222 295" stroke="url(#hGrad)" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span>Wordmark</span> <span>Typography</span></div>
+      <div class="card-body" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 24px;">
+        <div style="font-size: 42px; font-weight: 700; letter-spacing: -1px; background: linear-gradient(135deg, #A855F7, #EC4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">NearMic</div>
+        <div style="font-size: 12px; color: #6A6A8A; letter-spacing: 3px; font-weight: 500;">INTER &middot; BOLD &middot; GRADIENT</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo Construction -->
+  <h2 class="section-title">Construction</h2>
+  <p class="section-desc">Geometric grid showing the N + microphone fusion logic.</p>
+
+  <div class="card" style="margin-bottom: 40px;">
+    <div class="card-header"><span>Grid &amp; Geometry</span> <span>1 : 1 : 1</span></div>
+    <div class="card-body">
+      <div class="const-grid">
+        <div class="const-step">
+          <svg class="const-svg" viewBox="0 0 200 200">
+            <rect x="10" y="10" width="180" height="180" rx="12" fill="none" stroke="#1E1E32" stroke-width="2"/>
+            <rect x="64" y="36" width="14" height="130" rx="7" fill="#A855F7" opacity="0.3"/>
+            <rect x="124" y="36" width="14" height="130" rx="7" fill="#A855F7" opacity="0.3"/>
+            <line x1="71" y1="36" x2="131" y2="166" stroke="#EC4899" stroke-width="3" stroke-dasharray="6,4" opacity="0.5"/>
+          </svg>
+          <div class="const-label">1. N Frame</div>
+        </div>
+        <div class="const-arrow">→</div>
+        <div class="const-step">
+          <svg class="const-svg" viewBox="0 0 200 200">
+            <rect x="10" y="10" width="180" height="180" rx="12" fill="none" stroke="#1E1E32" stroke-width="2"/>
+            <rect x="64" y="36" width="14" height="130" rx="7" fill="#A855F7"/>
+            <path d="M78 36 L131 166" stroke="url(#hGrad2)" stroke-width="22" stroke-linecap="round"/>
+            <rect x="124" y="36" width="14" height="130" rx="7" fill="#A855F7"/>
+          </svg>
+          <div class="const-label">2. Mic Body</div>
+        </div>
+        <div class="const-arrow">→</div>
+        <div class="const-step">
+          <svg class="const-svg" viewBox="0 0 200 200">
+            <rect x="10" y="10" width="180" height="180" rx="12" fill="none" stroke="#1E1E32" stroke-width="2"/>
+            <rect x="64" y="36" width="14" height="130" rx="7" fill="url(#hGrad)"/>
+            <path d="M78 36 L131 166" stroke="url(#hGrad2)" stroke-width="22" stroke-linecap="round"/>
+            <rect x="124" y="36" width="14" height="130" rx="7" fill="url(#hGrad)"/>
+            <rect x="80" y="17" width="28" height="30" rx="14" fill="url(#hGrad)"/>
+            <path d="M64 176 Q96 190 128 176" stroke="url(#hGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="const-label">3. Complete Mark</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color System -->
+  <h2 class="section-title">Color</h2>
+  <p class="section-desc">Dark base with purple-pink primary gradient and cyan accent.</p>
+
+  <div class="card" style="margin-bottom: 40px;">
+    <div class="card-header"><span>Palette</span> <span>5 Colors</span></div>
+    <div class="card-body">
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #A855F7;"><span style="background:rgba(0,0,0,0.3);padding:2px 8px;border-radius:4px;font-size:10px;color:#fff;">Primary</span></div>
+          <div class="swatch-info"><div class="swatch-name">Purple</div><div class="swatch-hex">#A855F7</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #EC4899;"><span style="background:rgba(0,0,0,0.3);padding:2px 8px;border-radius:4px;font-size:10px;color:#fff;">Secondary</span></div>
+          <div class="swatch-info"><div class="swatch-name">Pink</div><div class="swatch-hex">#EC4899</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #06B6D4;"><span style="background:rgba(0,0,0,0.3);padding:2px 8px;border-radius:4px;font-size:10px;color:#fff;">Accent</span></div>
+          <div class="swatch-info"><div class="swatch-name">Cyan</div><div class="swatch-hex">#06B6D4</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #0A0A0F;"><span style="background:rgba(255,255,255,0.15);padding:2px 8px;border-radius:4px;font-size:10px;color:#9898B8;">Base</span></div>
+          <div class="swatch-info"><div class="swatch-name">Surface</div><div class="swatch-hex">#0A0A0F</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Applications -->
+  <h2 class="section-title">Applications</h2>
+  <p class="section-desc">Logo in context — mobile app icon and PC dashboard.</p>
+
+  <div class="grid grid-2" style="margin-bottom: 40px;">
+    <div class="card">
+      <div class="card-header"><span>Mobile App Icon</span> <span>Android</span></div>
+      <div class="card-body" style="display:flex;justify-content:center;padding:40px;">
+        <div style="position:relative;">
+          <svg width="140" height="140" viewBox="0 0 400 400" fill="none">
+            <rect width="400" height="400" rx="80" fill="#0D0D15"/>
+            <rect x="130" y="105" width="16" height="185" rx="8" fill="url(#hGrad)"/>
+            <path d="M146 105 L264 270" stroke="url(#hGrad2)" stroke-width="28" stroke-linecap="round"/>
+            <rect x="248" y="105" width="16" height="185" rx="8" fill="url(#hGrad)"/>
+            <rect x="159" y="68" width="34" height="48" rx="17" fill="url(#hGrad)"/>
+            <path d="M130 295 Q176 316 222 295" stroke="url(#hGrad)" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <path d="M105 158 Q88 180 105 202" stroke="url(#hCyan)" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"/>
+            <path d="M295 158 Q312 180 295 202" stroke="url(#hCyan)" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span>PC Dashboard</span> <span>Web App</span></div>
+      <div class="card-body" style="padding:0;">
+        <div class="mockup">
+          <div class="mockup-header">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div style="flex:1;text-align:center;font-size:11px;color:#6A6A8A;">localhost:1025</div>
+          </div>
+          <div class="mockup-body" style="gap: 16px;">
+            <svg width="40" height="40" viewBox="0 0 400 400" fill="none">
+              <rect x="130" y="105" width="16" height="185" rx="8" fill="url(#hGrad)"/>
+              <path d="M146 105 L264 270" stroke="url(#hGrad2)" stroke-width="28" stroke-linecap="round"/>
+              <rect x="248" y="105" width="16" height="185" rx="8" fill="url(#hGrad)"/>
+              <rect x="159" y="68" width="34" height="48" rx="17" fill="url(#hGrad)"/>
+            </svg>
+            <div class="mockup-text">
+              <h4>NearMic</h4>
+              <p>连上即聆听 &middot; 控制面板</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- System Detail -->
+  <h2 class="section-title">UI Components</h2>
+  <p class="section-desc">Design tokens and interaction elements.</p>
+
+  <div class="card" style="margin-bottom: 40px;">
+    <div class="card-header"><span>Component Strip</span> <span>Tokens</span></div>
+    <div class="card-body">
+      <div class="system-row" style="margin-bottom: 16px;">
+        <span class="chip chip-primary">🎤 聆听中</span>
+        <span class="chip chip-cyan">📡 扫描中...</span>
+        <span class="chip">⚡ 待机中</span>
+        <span class="chip">📱 NearMic-Phone</span>
+        <span class="chip">⌨️ 转写中</span>
+      </div>
+      <div class="system-row">
+        <span class="type-mono">--accent-purple: #A855F7</span>
+        <span class="type-mono">--accent-pink: #EC4899</span>
+        <span class="type-mono">--accent-cyan: #06B6D4</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="hero" style="padding: 20px 0;">
+    <div style="display:flex;gap:40px;flex-wrap:wrap;justify-content:center;">
+      <div style="text-align:center;">
+        <div style="font-size:11px;color:#6A6A8A;letter-spacing:2px;margin-bottom:8px;">TAGLINE</div>
+        <div style="font-size:20px;font-weight:700;color:#F0F0F8;">连上即聆听</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:11px;color:#6A6A8A;letter-spacing:2px;margin-bottom:8px;">ENGLISH</div>
+        <div style="font-size:20px;font-weight:700;background:linear-gradient(135deg,#A855F7,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Phone speaks. PC types.</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:11px;color:#6A6A8A;letter-spacing:2px;margin-bottom:8px;">VERSION</div>
+        <div style="font-size:20px;font-weight:700;color:#F0F0F8;">v1.1.0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    NearMic &middot; Brand Identity &middot; 2026
+  </div>
+
+</div>
+</body>
+</html>

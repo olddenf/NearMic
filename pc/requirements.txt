@@ -1,0 +1,16 @@
+# NearMic PC 端依赖
+#
+# 首次安装：
+#   pip install pystray Pillow zeroconf pynput
+#   pip install funasr --no-deps    # editdistance 构建与 Python 3.13 不兼容
+#   pip install torch torchaudio --extra-index-url https://download.pytorch.org/whl/cpu
+#   pip install omegaconf modelscope librosa sentencepiece kaldiio tensorboardX
+#   pip install jaconv jamo jieba oss2 tiktoken umap-learn torch_complex hydra-core
+#
+# 然后运行 python main.py console 即可
+
+pystray>=0.19.0
+Pillow>=10.0.0
+zeroconf>=0.131.0
+pynput>=1.7.0
+funasr>=1.0.0

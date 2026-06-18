@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NearMic — 手机说话，电脑出字</title>
+<link rel="icon" type="image/png" href="pc/favicon.png">
+<meta name="description" content="把你的手机变成无线麦克风。对着手机说话，文字实时出现在电脑上。零配置、零云端、零延迟。">
+<meta name="theme-color" content="#0A0A0F">
+<style>
+:root {
+  --surface-bg: #0A0A0F;
+  --surface-card: #141420;
+  --accent-purple: #A855F7;
+  --accent-pink: #EC4899;
+  --accent-cyan: #06B6D4;
+  --text-primary: #F0F0F8;
+  --text-secondary: #9898B8;
+  --text-muted: #6A6A8A;
+  --border-subtle: #1E1E32;
+  --gradient-main: linear-gradient(135deg, #A855F7, #EC4899);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--surface-bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === Neon Streaks === */
+.streaks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.streak {
+  position: absolute;
+  height: 4px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.5;
+}
+
+.streak-1 { top: 8%; left: 5%; width: 600px; background: var(--accent-purple); transform: rotate(8deg); opacity: 0.4; }
+.streak-2 { top: 22%; right: 5%; width: 400px; background: var(--accent-pink); transform: rotate(-6deg); opacity: 0.3; }
+.streak-3 { top: 40%; left: 10%; width: 800px; background: var(--accent-cyan); transform: rotate(12deg); opacity: 0.25; height: 5px; }
+.streak-4 { top: 62%; left: 0%; width: 500px; background: var(--accent-purple); transform: rotate(-10deg); opacity: 0.3; }
+.streak-5 { top: 78%; left: 15%; width: 700px; background: var(--accent-pink); transform: rotate(7deg); opacity: 0.25; }
+
+/* === Ambient Glow === */
+.glow {
+  position: fixed;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 500px;
+  border-radius: 50%;
+  background: var(--accent-purple);
+  opacity: 0.06;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* === Layout Wrapper === */
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* === Nav === */
+nav {
+  display: flex;
+  align-items: center;
+  padding: 16px 48px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 15, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.logo { font-size: 22px; font-weight: 700; }
+.nav-spacer { flex: 1; }
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 8px 20px;
+  transition: color .2s;
+}
+.nav-link:hover { color: var(--text-primary); }
+
+/* === Section Base === */
+section {
+  padding: 100px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-label.purple { color: var(--accent-purple); }
+.section-label.cyan { color: var(--accent-cyan); }
+
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  max-width: 600px;
+  line-height: 1.2;
+}
+
+.section-desc {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 480px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+/* === Hero === */
+.hero {
+  padding: 140px 80px 60px;
+  gap: 24px;
+}
+
+.badge {
+  display: inline-flex;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #1E1E32;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-purple);
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+  max-width: 800px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.cta-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .25s;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--gradient-main);
+  color: #fff;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(168, 85, 247, .35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+.btn-outline:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+.btn-ghost:hover {
+  color: var(--text-primary);
+  border-color: #2E2E4E;
+}
+
+/* === Demo Flow === */
+.demo-flow {
+  flex-direction: row;
+  justify-content: center;
+  gap: 0;
+  padding: 80px;
+  flex-wrap: wrap;
+}
+
+.demo-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 280px;
+  text-align: center;
+}
+
+.demo-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.demo-step h3 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.demo-step p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.demo-arrow {
+  font-size: 28px;
+  padding: 0 24px;
+  align-self: center;
+}
+.demo-arrow.purple { color: var(--accent-purple); }
+.demo-arrow.pink { color: var(--accent-pink); }
+
+/* === Features === */
+.features {
+  gap: 32px;
+}
+
+.feature-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 1120px;
+}
+
+.feature-row {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.feature-card {
+  flex: 1;
+  min-width: 280px;
+  max-width: 528px;
+  padding: 32px 28px;
+  border-radius: 16px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color .25s, transform .25s;
+}
+.feature-card:hover {
+  border-color: rgba(168, 85, 247, .3);
+  transform: translateY(-2px);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #1E1E32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.feature-card h3 { font-size: 18px; font-weight: 600; }
+.feature-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* === Download === */
+.downloads {
+  gap: 48px;
+}
+
+.meta-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.meta-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  min-width: 120px;
+}
+
+.meta-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.meta-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.download-grid {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px 32px;
+  border-radius: 16px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  width: 340px;
+  text-align: center;
+  transition: border-color .25s, transform .25s;
+}
+.download-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(168, 85, 247, .3);
+}
+
+.dl-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #1E1E32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.download-card h3 { font-size: 22px; font-weight: 600; }
+.download-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.dl-btn {
+  display: inline-flex;
+  padding: 12px 36px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .25s;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.dl-btn-gradient {
+  background: var(--gradient-main);
+  color: #fff;
+}
+.dl-btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, .35);
+}
+
+.dl-btn-cyan {
+  background: transparent;
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+}
+.dl-btn-cyan:hover {
+  background: rgba(6, 182, 212, .1);
+  transform: translateY(-1px);
+}
+
+.dl-btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+.dl-btn-ghost:hover {
+  color: var(--text-primary);
+  border-color: #2E2E4E;
+}
+
+/* === Footer === */
+footer {
+  width: 100%;
+  padding: 60px 80px 40px;
+}
+
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-subtle);
+  margin-bottom: 32px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.footer-copyright {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.footer-spacer { flex: 1; }
+
+.footer-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0 20px;
+  transition: color .2s;
+}
+.footer-link:hover { color: var(--text-primary); }
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  nav { padding: 12px 20px; }
+  .nav-link { padding: 6px 12px; font-size: 13px; }
+  section { padding: 60px 20px; }
+  .hero { padding: 100px 20px 40px; }
+  .hero h1 { font-size: 32px; }
+  .demo-flow { padding: 40px 20px; }
+  .demo-step { width: 100%; max-width: 280px; }
+  .demo-arrow { transform: rotate(90deg); padding: 12px 0; }
+  .feature-card { max-width: 100%; }
+  .download-card { width: 100%; max-width: 360px; }
+  footer { padding: 40px 20px 24px; }
+  .footer-inner { flex-direction: column; gap: 16px; }
+  .footer-link { padding: 0 12px; }
+}
+
+@media (max-width: 1024px) {
+  .demo-arrow { padding: 0 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Neon Streaks -->
+<div class="streaks">
+  <div class="streak streak-1"></div>
+  <div class="streak streak-2"></div>
+  <div class="streak streak-3"></div>
+  <div class="streak streak-4"></div>
+  <div class="streak streak-5"></div>
+</div>
+
+<!-- Ambient Glow -->
+<div class="glow"></div>
+
+<!-- Page -->
+<div class="page">
+
+  <!-- Nav -->
+  <nav>
+    <span class="logo" style="display:flex;align-items:center;gap:10px;">
+      <svg width="32" height="32" viewBox="0 0 400 400" fill="none" style="flex-shrink:0;">
+        <defs><linearGradient id="navLg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#EC4899"/></linearGradient></defs>
+        <rect x="135" y="110" width="14" height="180" rx="7" fill="url(#navLg)"/>
+        <path d="M149 110 L256 275" stroke="url(#navLg)" stroke-width="26" stroke-linecap="round"/>
+        <rect x="244" y="110" width="14" height="180" rx="7" fill="url(#navLg)"/>
+        <rect x="162" y="76" width="30" height="44" rx="15" fill="url(#navLg)"/>
+        <path d="M135 295 Q176 315 217 295" stroke="url(#navLg)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+      NearMic
+    </span>
+    <div class="nav-spacer"></div>
+    <a href="#features" class="nav-link">功能</a>
+    <a href="#download" class="nav-link">下载</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">v1.1.0</div>
+    <h1>你的手机就是你的<br>无线麦克风。</h1>
+    <p>对着手机说话，文字实时出现在电脑上。零配置、零云端、零延迟。NearMic 把你的手机变成电脑的无线麦克风。</p>
+    <div class="cta-row">
+      <a href="#download" class="btn btn-primary download-jump">下载 Android 版</a>
+      <a href="#download" class="btn btn-outline download-jump">下载 Windows 版</a>
+      <a href="#download" class="btn btn-ghost download-jump">下载 PC 版</a>
+      <a href="https://github.com" target="_blank" class="btn btn-ghost">GitHub</a>
+    </div>
+  </section>
+
+  <!-- Demo Flow -->
+  <section class="demo-flow">
+    <div class="demo-step">
+      <div class="demo-icon">📱</div>
+      <h3>对着手机说话</h3>
+      <p>你的声音通过 WiFi 实时传输到电脑</p>
+    </div>
+    <span class="demo-arrow purple">&#8594;</span>
+    <div class="demo-step">
+      <div class="demo-icon">⚡</div>
+      <h3>PC 端本地识别</h3>
+      <p>Paraformer 模型在电脑本地处理，无需联网</p>
+    </div>
+    <span class="demo-arrow pink">&#8594;</span>
+    <div class="demo-step">
+      <div class="demo-icon">⌨️</div>
+      <h3>文字自动上屏</h3>
+      <p>识别结果直接打入当前光标位置</p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <span class="section-label purple">功能特性</span>
+    <h2 class="section-title">为什么选择 NearMic？</h2>
+    <p class="section-desc">为打字多、思路快的人而生。把你的手机变成电脑的无线麦克风。</p>
+
+    <div class="feature-grid">
+      <div class="feature-row">
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>隐私优先</h3>
+          <p>一切都在本地运行。你的声音永远不会离开你的局域网。没有云服务，没有服务器，没有订阅。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>实时识别</h3>
+          <p>FunASR Paraformer 加 VAD 端点检测，自动判断语句边界，600ms 内完成识别并加标点。</p>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-card">
+          <div class="feature-icon">📡</div>
+          <h3>WiFi 传输</h3>
+          <p>手机通过 mDNS 自动发现电脑，无需扫码、无需配置。打开应用即可自动连接。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h3>零配置</h3>
+          <p>PC 端一键运行，手机端打开即用。不注册、不登录、不联网。连上即聆听。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="downloads" id="download">
+    <span class="section-label cyan">下载</span>
+    <h2 class="section-title">获取 NearMic</h2>
+
+    <div class="meta-row">
+      <div class="meta-badge">
+        <span class="meta-label">当前版本</span>
+        <span class="meta-value">v1.1.0</span>
+      </div>
+    </div>
+
+    <div class="download-grid">
+      <div class="download-card">
+        <div class="dl-icon">🤖</div>
+        <h3>Android</h3>
+        <p>APK 文件 &middot; 5.6 MB &middot; Android 8+</p>
+        <a href="http://downloads.olddenf.online/NearMic-Android-v1.1.0.apk" download class="dl-btn dl-btn-gradient track-download" data-platform="android">下载 APK</a>
+      </div>
+      <div class="download-card">
+        <div class="dl-icon">💻</div>
+        <h3>Windows</h3>
+        <p>安装包 &middot; 612 MB &middot; 桌面快捷方式</p>
+        <p style="font-size:11px;color:var(--text-muted);margin-top:-12px;">首次运行会自动下载识别模型 (~1GB)</p>
+        <a href="http://downloads.olddenf.online/NearMic-PC-Setup-v1.1.0.exe" download class="dl-btn dl-btn-cyan track-download" data-platform="pc">下载 Windows 版</a>
+      </div>
+      <div class="download-card">
+        <div class="dl-icon">📦</div>
+        <h3>源代码</h3>
+        <p>MIT 协议 &middot; GitHub 仓库</p>
+        <a href="https://github.com" target="_blank" class="dl-btn dl-btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-divider"></div>
+    <div class="footer-inner">
+      <span class="footer-copyright">2026 NearMic &middot; MIT 协议</span>
+      <div class="footer-spacer"></div>
+      <a href="https://github.com" target="_blank" class="footer-link">GitHub</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function() {
+  // Smooth scroll for CTA buttons
+  document.querySelectorAll('.download-jump').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('download').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

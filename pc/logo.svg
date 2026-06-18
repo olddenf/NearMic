@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="50%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer ring (wireless signal) -->
+  <path d="M40 80 Q40 40, 100 40 Q160 40, 160 80" stroke="url(#g1)" stroke-width="3" fill="none" opacity="0.3" stroke-linecap="round"/>
+  <path d="M56 96 Q56 60, 100 60 Q144 60, 144 96" stroke="url(#g1)" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round"/>
+
+  <!-- Mic body -->
+  <rect x="86" y="82" width="28" height="44" rx="14" fill="url(#g2)" filter="url(#glow)"/>
+
+  <!-- Mic line/diaphragm -->
+  <line x1="96" y1="96" x2="104" y2="96" stroke="#0A0A0F" stroke-width="2" stroke-linecap="round"/>
+  <line x1="94" y1="102" x2="106" y2="102" stroke="#0A0A0F" stroke-width="2" stroke-linecap="round"/>
+  <line x1="96" y1="108" x2="104" y2="108" stroke="#0A0A0F" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Mic stand -->
+  <rect x="98" y="126" width="4" height="16" rx="2" fill="#6A6A8A"/>
+  <rect x="86" y="142" width="28" height="4" rx="2" fill="#6A6A8A"/>
+
+  <!-- Sound wave left -->
+  <path d="M72 100 Q66 94, 66 100 Q66 106, 72 106" stroke="#06B6D4" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <path d="M62 94 Q54 88, 54 100 Q54 112, 62 118" stroke="#06B6D4" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+
+  <!-- Sound wave right -->
+  <path d="M128 100 Q134 94, 134 100 Q134 106, 128 106" stroke="#EC4899" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <path d="M138 94 Q146 88, 146 100 Q146 112, 138 118" stroke="#EC4899" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+</svg>

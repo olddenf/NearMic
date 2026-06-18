@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp"
+    android:background="@drawable/bg_activity">
+
+    <!-- Decorative glow behind icon -->
+    <ImageView
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:src="@drawable/bg_glow"
+        android:alpha="0.06"
+        android:contentDescription=""
+        android:layout_marginBottom="-120dp"
+        android:translationZ="-1dp"
+        android:scaleType="centerCrop" />
+
+    <!-- Neon streak decoration -->
+    <View
+        android:layout_width="240dp"
+        android:layout_height="3dp"
+        android:background="@drawable/neon_streak"
+        android:alpha="0.5"
+        android:layout_marginBottom="32dp" />
+
+    <!-- Icon -->
+    <ImageView
+        android:id="@+id/iv_mic"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:src="@drawable/ic_mic"
+        android:contentDescription="麦克风图标"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="NearMic"
+        android:textColor="#F0F0F8"
+        android:textSize="28sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.02"
+        android:layout_marginBottom="4dp" />
+
+    <!-- Subtitle -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="手机语音 → 电脑输入"
+        android:textColor="#6A6A8A"
+        android:textSize="14sp"
+        android:letterSpacing="0.01"
+        android:layout_marginBottom="56dp" />
+
+    <!-- Toggle button with glow ring -->
+    <FrameLayout
+        android:layout_width="176dp"
+        android:layout_height="176dp"
+        android:layout_marginBottom="32dp">
+
+        <!-- Glow ring behind button -->
+        <View
+            android:layout_width="176dp"
+            android:layout_height="176dp"
+            android:background="@drawable/gradient_btn_glow"
+            android:alpha="0.4"
+            android:layout_gravity="center" />
+
+        <!-- Main button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_toggle"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:text="启动"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF"
+            android:fontFamily="sans-serif-medium"
+            app:icon="@android:drawable/ic_media_play"
+            app:iconGravity="top"
+            app:iconSize="40dp"
+            app:iconTint="#FFFFFF"
+            app:cornerRadius="80dp"
+            app:backgroundTint="@null"
+            android:background="@drawable/bg_button_state"
+            android:stateListAnimator="@null"
+            android:elevation="8dp"
+            android:layout_gravity="center" />
+
+    </FrameLayout>
+
+    <!-- Status text -->
+    <TextView
+        android:id="@+id/tv_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="点击启动开始广播"
+        android:textColor="#9898B8"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:letterSpacing="0.01" />
+
+</LinearLayout>

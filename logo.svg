@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <!-- Brand Gradients -->
+    <linearGradient id="gradPrimary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="gradLogo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="50%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="gradCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+
+    <!-- Glow Filters -->
+    <filter id="glowStrong" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shadowDrop">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#A855F7" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background (for standalone usage) -->
+  <rect width="400" height="400" rx="80" fill="#0D0D15"/>
+
+  <!-- ====== N Monogram + Microphone Fusion ====== -->
+
+  <!-- Left vertical bar of N - acts as mic stand -->
+  <rect x="115" y="95" width="18" height="195" rx="9" fill="url(#gradPrimary)" filter="url(#glowSoft)"/>
+
+  <!-- Right vertical bar of N - acts as mic body right edge -->
+  <rect x="248" y="95" width="18" height="195" rx="9" fill="url(#gradPrimary)" filter="url(#glowSoft)"/>
+
+  <!-- Diagonal of N - acts as mic body -->
+  <path d="M133 95 L266 270" stroke="url(#gradLogo)" stroke-width="32" stroke-linecap="round" filter="url(#glowSoft)"/>
+
+  <!-- Mic capsule on top of diagonal -->
+  <rect x="148" y="58" width="38" height="50" rx="19" fill="url(#gradPrimary)" filter="url(#glowStrong)"/>
+
+  <!-- Mic grille lines -->
+  <line x1="156" y1="72" x2="178" y2="72" stroke="#0D0D15" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <line x1="156" y1="80" x2="178" y2="80" stroke="#0D0D15" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <line x1="156" y1="88" x2="178" y2="88" stroke="#0D0D15" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Mic stand arc at bottom -->
+  <path d="M115 295 Q167 320 220 295" stroke="url(#gradPrimary)" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.7" filter="url(#glowSoft)"/>
+
+  <!-- ====== Sound Waves (Cyan) ====== -->
+
+  <!-- Left waves -->
+  <path d="M90 145 Q72 170 90 195" stroke="url(#gradCyan)" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <path d="M72 133 Q48 170 72 207" stroke="url(#gradCyan)" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- Right waves -->
+  <path d="M310 145 Q328 170 310 195" stroke="url(#gradCyan)" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <path d="M328 133 Q352 170 328 207" stroke="url(#gradCyan)" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- ====== Small decorative dots ====== -->
+  <circle cx="52" cy="140" r="3" fill="#06B6D4" opacity="0.4"/>
+  <circle cx="52" cy="200" r="3" fill="#06B6D4" opacity="0.4"/>
+  <circle cx="348" cy="140" r="3" fill="#06B6D4" opacity="0.4"/>
+  <circle cx="348" cy="200" r="3" fill="#06B6D4" opacity="0.4"/>
+
+  <!-- Bottom glow line -->
+  <rect x="60" y="350" width="280" height="2" rx="1" fill="url(#gradPrimary)" opacity="0.3"/>
+</svg>
